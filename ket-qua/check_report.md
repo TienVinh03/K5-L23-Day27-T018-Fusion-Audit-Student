@@ -1,6 +1,6 @@
 # Bảng kiểm tra · Khởi (P1) chủ biên
 
-Practice 01–04: **8/8 cờ được xác nhận, 0 sai trong mẫu**, bằng 23 lượt mở ảnh. Hai cờ tốc độ thuộc một ID swap, nên có 7 sự kiện lỗi riêng. Thành viên cần kiểm lại trước khi nhận và commit; đang chờ xác nhận của P1–P5/coach. Chưa có tag khóa và chưa chạy05.
+Practice 01–04: **8/8 cờ được xác nhận, 0 sai trong mẫu**, bằng 23 lượt mở ảnh. Hai cờ tốc độ thuộc một ID swap, nên có 7 sự kiện lỗi riêng. Thành viên cần kiểm lại trước khi nhận và commit; đang chờ xác nhận của P1–P5/coach. Tag lock-d27 đã push tại `ad65840` trước lần chạy05; kết quả holdout bổ sung riêng ở mục dưới.
 
 ## Precision (đúng/đã xem cờ)
 
@@ -83,3 +83,28 @@ Residual là khoảng cách tâm box của cuboid chiếu với detection2D gầ
 - evidence_map nối8 dòng cờ với lượt xem, gộp hai cờ ID. reviewer Pn chỉ người phụ trách xác nhận; member_confirmation đang pending. Các thành viên cần kiểm lại trước khi nhận kết quả.
 - Ảnh gốc và hình đối chiếu ở data/ và local/ bị Git bỏ qua. PDF chỉ dùng bảng/sơ đồ/số tổng hợp. Nhánh A, không thêm luật B/C.
 - Chưa có holdout, tag hoặc lần chạy05. Chưa hoàn thành hồ sơ nộp cuối cùng.
+
+## Holdout sequence05 · chạy một lần sau tag
+
+Ngưỡng từ tag `lock-d27` (ad65840), không điều chỉnh theo05. Có20 frame/10 track. Lệnh xuất cờ chạy đúng1 lần, exit0; chi tiết hash/thời gian trong lock_record.md. Kết quả3/3 đã kiểm,0 sai trong mẫu; chỉ2 sự kiện riêng.
+
+| Cờ | Khoảng/đối tượng | Bằng chứng | Kết luận |
+| --- | --- | --- | --- |
+| calib_step | cam01/12–19,0.75° tương đương | R24/R27/R28; cuboid ôm điểm; hình chiếu xe đỗ/chạy cùng dời trái từ12 | SNS, Rework calibration |
+| implied_speed | track3,14–15,95m/s làm tròn | R29/R30; màu Instance và bộ kích thước đổi sang cụm xe kia | LBL, cùng ID swap với track8 |
+| implied_speed | track8,14–15,91m/s làm tròn | Cùng R29/R30, không mở ảnh thêm | LBL, cùng ID swap với track3 |
+
+Tốc độ bước chính xác track3/8 là94.592/90.895m/s, trong khi median toàn track0.658/6.178m/s; median không đủ phát hiện bước đổi ID. Trước15 kích thước track3=4.4024/1.7982/1.5241m, track8=4.3123/1.7987/1.5251m; từ15 hai bộ đổi theo ID. Cả hai vẫn ôm điểm, nên không sửa kích thước để chữa liên kết ID.
+
+| Camera/cửa sổ | Xe đỗ n, median px | Xe chạy n, median px | Gap px |
+| --- | --- | --- | --- |
+| cam01/0–11 | 72;2.311 | 45;2.082 | -0.229 |
+| cam01/12–19 | 48;13.399 | 24;12.407 | -0.992 |
+| cam03/0–19 | 85;2.290 | 64;2.622 | 0.332 |
+| cam05/0–19 | 100;2.179 | 63;2.087 | -0.092 |
+
+Theo từng track2 đỗ/track7 chạy tại cam01: frame11=2.55/2.82px,12=19.33/10.87px,19=18.30/9.37px. Hình chiếu geometry trên đúng ba ảnh đã ghi lượt cho thấy cả hai lệch trái từ12, trong khi Top/Side/Front CVAT vẫn khớp điểm. Đây là chữ ký calibration; không phải moving_only. Chỉ dùng matching gate120 và detection mô phỏng của đề, không coi detection là ground truth. `0.75°` là góc tương đương từ residual, không phải đo vật lý trực tiếp giá camera.
+
+Precision theo tập cờ: practice8/8, holdout3/3; gộp11/11. calib_step2/2, implied_speed4/4, moving_only/size_plausible/size_drift/yaw_flip/no_support mỗi luật1/1. Có9 sự kiện riêng. Chưa tìm thấy cờ sai, không tạo ví dụ sai để đủ slide; không suy recall hoặc khẳng định sạch toàn lô.
+
+Quỹ cuối30/30, theo sequence5/3/10/5/7; tối đa3/(seq,track). Cam03/cam05 của05 có số đo trong ngưỡng và mẫu ảnh frame11; QC vẫn Rework do bộ nhãn dùng chung có ID swap. Không còn quỹ mở ảnh mới. Member confirmation vẫn do thành viên xác nhận, không thay bằng kết quả checkpoint.

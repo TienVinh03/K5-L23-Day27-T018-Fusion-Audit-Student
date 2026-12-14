@@ -22,3 +22,10 @@ R20,sequence_03,0,1,cam01,P3,extra_context_view,Bo sung: camera tu dong hien khi
 R21,sequence_03,0,3,cam03,P3,extra_context_view,Bo sung: camera tu dong hien khi mo job,viewed
 R22,sequence_04,0,5,cam03,P4,extra_context_view,Bo sung: camera tu dong hien khi mo job,viewed
 R23,sequence_04,0,5,cam05,P4,extra_context_view,Bo sung: camera tu dong hien khi mo job,viewed
+R24,sequence_05,11,2,cam01,P2,calib_step,Moc truoc lech calibration; so xe do/chay,viewed
+R25,sequence_05,11,5,cam03,P2,baseline,Camera doi chieu cam03 cung frame,viewed
+R26,sequence_05,11,6,cam05,P2,baseline,Camera doi chieu cam05 cung frame,viewed
+R27,sequence_05,12,2,cam01,P2,calib_step,Frame dau khoang calib12-19,viewed
+R28,sequence_05,19,2,cam01,P2,calib_step,Frame cuoi khoang calib12-19,viewed
+R29,sequence_05,14,3,cam01,P2,implied_speed,Theo doi dong thoi ID3/8 truoc buoc nhay,viewed
+R30,sequence_05,15,8,cam01,P2,implied_speed,Theo doi dong thoi ID3/8 sau buoc nhay,viewed

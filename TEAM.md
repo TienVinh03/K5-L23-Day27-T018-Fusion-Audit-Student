@@ -4,7 +4,7 @@
 
 - Tên nhóm (mã nhóm): T018 (theo tên repo hiện tại).
 - Lớp / Level: L23 (theo tên repo hiện tại; đối chiếu Level coach công bố khi đặt tên fork nộp bài).
-- Nhánh thực hiện: dự kiến A để hoàn thành phần cốt lõi; phần mở rộng B/C chỉ triển khai khi nhóm chốt và trước mốc khóa ngưỡng.
+- Nhánh thực hiện: A; không triển khai phần mở rộng B/C.
 - Repo hiện tại: https://github.com/TienVinh03/K5-L23-Day27-T018-Fusion-Audit-Student
 - Repo nộp bài: fork public, tên gồm `K5`, Level coach công bố, `DAY27`, `T018`, `FusionAudit`, nối bằng dấu gạch ngang theo [SUBMISSION.md](SUBMISSION.md); Vinh đối chiếu Level và tên repo trước khi nộp.
 - Leader: **Vũ Tiến Vinh** (`@TienVinh03`).
@@ -103,3 +103,7 @@ Mỗi thành viên tự tạo báo cáo từ [mẫu cá nhân](report/team/MSSV_
 Mọi người bổ sung email của mình, kiểm lại Họ tên/MSSV/GitHub và tự nộp URL fork public chung lên LMS bằng tài khoản cá nhân. Hạn LMS áp dụng theo ca học hoặc mốc coach công bố trong [SUBMISSION.md](SUBMISSION.md).
 
 Nguồn yêu cầu: [Sổ lệnh lab](ngay-27/lab-27.md), [rubric](RUBRIC.md), [checkpoint](CHECKPOINTS.md), [quy định](RULES.md), [hướng dẫn nộp](SUBMISSION.md).
+
+## Trạng thái tích hợp cuối
+
+Đã nhận commit practice của4 thành viên, P5 tích hợp tạiad65840 và push taglock-d27 trước khi đọc/chạy05. Holdout chạy1 lần,3/3 cờ đã xác nhận (2 sự kiện); tổng11 cờ/9 sự kiện,30/30 lượt,15 đơn vị QC. Ngưỡng giữ nguyên. Chi tiết bằng chứng/lệnh/hash trong ket-qua/lock_record.md và report/team/group_report.md. Các cập nhật cuối được tích hợp lên main; từng người đối chiếu nội dung/email trước trình bày T6 và tự nộp LMS.

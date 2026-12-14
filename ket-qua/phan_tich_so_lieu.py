@@ -1,10 +1,12 @@
-"""Summarize practice 01-04 only; never reads holdout or camera images.
+"""Summarize practice 01-04; --holdout appends measurements after the locked run.
 
 Run from the repository root: python ket-qua/phan_tich_so_lieu.py
 Uses the assignment's geometry, matching gate and parked/moving definition.
-These are measurements, not human-confirmed errors.
+Never opens camera images or reruns flag rules. Measurements require review.
 """
+import argparse
 import csv
+import json
 import math
 import sys
 from pathlib import Path
@@ -18,6 +20,12 @@ from day27_geometry import points_in_box, read_pcd_xyz
 
 
 def write_csv(name, rows):
+    path = ROOT / "ket-qua" / name
+    if path.exists():
+        with path.open(encoding="utf-8",newline="") as f:
+            previous = list(csv.DictReader(f))
+        replaced = {r["seq"] for r in rows}
+        rows = [r for r in previous if r["seq"] not in replaced] + rows
     with (ROOT / "ket-qua" / name).open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
@@ -29,8 +37,14 @@ def median(values):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--holdout",action="store_true")
+    args = parser.parse_args()
+    if args.holdout:
+        record = json.loads((ROOT / "local/holdout_run.json").read_text(encoding="utf-8"))
+        assert record["status"] == "completed" and record["preexisting_lock_tag"]
     frame_rows, camera_rows, track_rows = [], [], []
-    for number in range(1, 5):
+    for number in ([5] if args.holdout else range(1,5)):
         ctx = load_context(ROOT / "data" / f"sequence_{number:02d}", dict(DEFAULTS))
         for cam in sorted(ctx["calib"]["intrinsic"]):
             selected = [r for r in ctx["residuals"] if r["cam"] == cam]
@@ -43,7 +57,10 @@ def main():
                     moving_median_px=median(moving),
                     gap_px=round(float(np.median(moving)-np.median(parked)), 3) if parked and moving else "",
                     all_median_px=median([r["px"] for r in items])))
-            for label, start, end in [("all", 0, 19), ("first_half", 0, 9), ("second_half", 10, 19)]:
+            windows = [("all", 0, 19), ("first_half", 0, 9), ("second_half", 10, 19)]
+            if number == 5:
+                windows += [("before_calib",0,11),("calib_interval",12,19)]
+            for label, start, end in windows:
                 items = [r for r in selected if start <= r["frame"] <= end]
                 parked = [r["px"] for r in items if not r["moving"]]
                 moving = [r["px"] for r in items if r["moving"]]
@@ -72,7 +89,7 @@ def main():
     write_csv("frame_residuals.csv", frame_rows)
     write_csv("residual_summary.csv", camera_rows)
     write_csv("track_diagnostics.csv", track_rows)
-    print("Wrote frame_residuals.csv, residual_summary.csv, track_diagnostics.csv (practice 01-04 only).")
+    print("Updated frame_residuals.csv, residual_summary.csv, track_diagnostics.csv; no flag rule rerun.")
 
 
 if __name__ == "__main__":

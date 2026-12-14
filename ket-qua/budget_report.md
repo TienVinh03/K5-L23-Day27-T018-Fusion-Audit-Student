@@ -1,19 +1,18 @@
-# Quỹ lượt xem · Dũng (P3)
+# Ngân sách ảnh cuối · Dũng (P3)
 
-Đã dùng **23/30 lượt**, còn **7 lượt** cho holdout. Đếm theo bộ `(sequence, frame, camera)` mới thực sự đã hiển thị, không đếm số lần chụp lại màn hình hoặc số cờ. T1 frame 0/sequence 01 không tính theo sổ lab. Không lưu ảnh chụp CVAT vào Git.
+| Sequence | Lượt đã xem | Trần sequence |
+| --- | ---: | ---: |
+| 01 | 5 | 10 |
+| 02 | 3 | 10 |
+| 03 | 10 | 10 |
+| 04 | 5 | 10 |
+| 05 | 7 | 10 |
+| **Tổng** | **30** | **30 cả nhóm** |
 
-| Sequence | Đã dùng | Trần | Còn trong sequence |
-| --- | ---: | ---: | ---: |
-| 01 | 5 | 10 | 5 |
-| 02 | 3 | 10 | 7 |
-| 03 | 10 | 10 | 0 |
-| 04 | 5 | 10 | 5 |
-| 05 | 0 | 10 | Tối đa 7 theo quỹ nhóm còn lại |
+30 bộ `(seq, frame, cam)` duy nhất, không trùng; tối đa 3 lượt/(seq,track). T1/frame0/01 không tính quỹ. Quỹ còn lại **0**. Không mở thêm ảnh sau R30.
 
-Không `(sequence,track_id)` nào vượt 3 lượt. Track 2/seq 01, track 7/seq 02, track 7 và track 2/seq 03, track 5/seq 04 đều đã dùng đủ 3 lượt. `review_plan.csv` giữ 19 lượt dự kiến ban đầu và thêm R20–R23 cho 4 ảnh context tự hiển thị khi mở job; tất cả đã ghi vào audit_log. Không giấu các camera mở thêm để làm đẹp quỹ.
+Holdout: R24–R26 là cam01/cam03/cam05 tại frame11; các camera phụ được đóng trước khi đổi frame. R27 cam01/12, R28 cam01/19, R29 cam01/14, R30 cam01/15. R24/R27/R28 dùng track2 (đúng trần3); R29/R30 cùng theo dõi cặp ID3/8, dùng lại cùng hai ảnh cho hai cờ.
 
-Các R15/R16 cùng hỗ trợ hai cờ ID4 và ID6, chỉ tiêu 2 lượt ảnh. `evidence_map.csv` nối từng dòng cờ với các lượt bằng chứng và gộp hai cờ thành một sự kiện ID swap.
+Xem lại ảnh đã ghi lượt để dựng hình chiếu geometry không tạo bộ ảnh mới. Ảnh gốc và hình đối chiếu chỉ ở `data/` và `local/`, bị Git bỏ qua. `review_plan.csv` có30 dòng viewed, `audit_log.csv` có30 dòng finding. `evidence_map.csv` nối11 cờ với9 sự kiện riêng; hai cặp cờ ID của03 và05 được gộp đúng.
 
-`reviewer=Pn` là người phụ trách kiểm tra và xác nhận theo phân công. Dũng là người nhận bàn giao file nhật ký; từng người phải kiểm lại kết luận của mình. Nhóm chưa xác nhận bằng tài khoản cá nhân.
-
-Các hình chiếu hỗ trợ do `visualize_projection.py` dựng lại từ geometry của đề trên đúng ảnh đã ghi lượt, giữ trong `local/projection-review/` bị Git bỏ qua. Xem lại cùng ảnh không phát sinh bộ ảnh mới; chỉ dùng ảnh và nhãn trong gói dữ liệu.
+`reviewer=Pn` chỉ người phụ trách kiểm tra/xác nhận theo phân công. Thành viên đối chiếu nội dung trước khi nộp; trạng thái xác nhận riêng được giữ trong evidence_map.

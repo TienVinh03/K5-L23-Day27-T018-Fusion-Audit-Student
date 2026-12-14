@@ -4,7 +4,7 @@
 
 - Họ tên: Vũ Hoàng Nam
 - MSSV: 2A202603268
-- Email: Chưa cung cấp, thành viên bổ sung trước nộp.
+- Email: hoangnam312.dev@gmail.com (theo tác giả commit; thành viên đối chiếu).
 - Bí danh/vai trò: P4, Trưởng QC.
 - Trạng thái: bản bàn giao theo TEAM.md. Thành viên cần đọc, kiểm lại và xác nhận nội dung trước commit.
 
@@ -20,7 +20,7 @@
 - Tệp nhận bàn giao: qc6.csv; decision.md.
 - Nhật ký/map bằng chứng: R17–R19 và R22/R23; xem ket-qua/evidence_map.csv để nối dòng cờ.
 - reviewer Pn chỉ người phụ trách kiểm tra và xác nhận theo phân công. Hai cờ camera dùng CVAT context kết hợp hình chiếu geometry của đề, không có overlay native trên CVAT 2.74.1.
-- Chưa chạy05, chưa tạo/push lock-d27, chưa trình bày T6 hay nộp LMS. Giữ phần holdout chờ khóa tag; không nhận đây là bài đã nộp hoàn tất.
+- Holdout05 đã chạy1 lần sau tag lock-d27/ad65840:3 cờ/2 sự kiện, xác nhận3/3 trong7 lượt; quỹ cuối30/30. Chưa ghi nhận trình bày T6 hay nộp LMS.
 
 ## 4. Exit ticket (bản trả lời để thành viên kiểm lại)
 

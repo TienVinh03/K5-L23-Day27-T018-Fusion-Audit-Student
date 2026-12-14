@@ -20,7 +20,7 @@
 - Tệp nhận bàn giao: track_health_01..04.csv; flags_01..04.csv; track_diagnostics.csv; phan_tich_so_lieu.py; import_cvat.py; visualize_projection.py; cvat_tasks.csv; run_record.md.
 - Nhật ký/map bằng chứng: R15/R16 do P3 quan sát, P2 nhận kết quả để đối chiếu flags; seq 02 R06–R08; xem ket-qua/evidence_map.csv để nối dòng cờ.
 - reviewer Pn chỉ người phụ trách kiểm tra và xác nhận theo phân công. Hai cờ camera dùng CVAT context kết hợp hình chiếu geometry của đề, không có overlay native trên CVAT 2.74.1.
-- Chưa chạy05, chưa tạo/push lock-d27, chưa trình bày T6 hay nộp LMS. Giữ phần holdout chờ khóa tag; không nhận đây là bài đã nộp hoàn tất.
+- Holdout05 đã chạy1 lần sau tag lock-d27/ad65840:3 cờ/2 sự kiện, xác nhận3/3 trong7 lượt; quỹ cuối30/30. Chưa ghi nhận trình bày T6 hay nộp LMS.
 
 ## 4. Exit ticket (bản trả lời để thành viên kiểm lại)
 

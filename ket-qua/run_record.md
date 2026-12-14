@@ -45,8 +45,19 @@ Các ZIP task ở thư mục tạm `T018-d27-cvat-abqawqxa` thuộc Windows Temp
 - Đã tạo qc6.csv15 dòng, quyết định có điều kiện, báo cáo nhóm và 5 cá nhân, present.pdf5 trang. Đã render/đọc lại PDF, không chứa ảnh camera.
 - Các báo cáo/email/chữ ký của thành viên còn cần người nhận kiểm lại. Chưa coi đây là hồ sơ đã được coach duyệt.
 
-## Mốc chưa thực hiện
+## Trạng thái trước holdout (lưu lịch sử)
 
 Chưa commit/push, chưa tạo tag `lock-d27`, đã nhận ZIP holdout nhưng chưa đọc nội dung/chạy. Kiểm tra cuối: `python -m labkit --checkpoint submit` trả exit1, lỗi duy nhất là thiếu `flags_holdout.csv`; các hồ sơ còn lại đã có. Không tạo flags_holdout rỗng để thay lần chạy thật. Người dùng giữ việc giao file cho thành viên tự commit.
 
 Đối chiếu bổ sung: 8 dòng cờ khớp evidence_map và 7 sự kiện; audit/review_plan có cùng23 bộ ảnh duy nhất, không vượt quỹ;15 QC có điều kiện;5 báo cáo cá nhân đủ3 câu Exit ticket;36 tệp có người nhận riêng. Toàn bộ dữ liệu practice vẫn giống từng byte trong ZIP ban đầu. Python của các helper biên dịch được, Git diff không có lỗi whitespace. PDF cuối đã render5 trang, kiểm chữ tiếng Việt/bố cục và không có ảnh camera. Phần email/chữ ký cá nhân và05 vẫn chưa hoàn tất.
+
+## Holdout và tích hợp cuối
+
+- Đã nhận đủ commit của4 thành viên, fast-forward lên04083db; giữ cập nhật email Khởi/Mạnh. P5 commitad65840 và push main, tạo/push taglock-d27. Remote xác minh tag trỏ `ad65840e858a46e1fb1b437926166ca42f848838` trước khi giải nén05.
+- Ngưỡng trong tag/lúc chạy SHA256 `303aa7fd0bf0048b42afa59852554414981fd43b714005e80024cad07804df23`. Giữ nguyên giá trị và nội dung; chỉ chuẩn hóa line ending checkout để khớp bản LF gốc.
+- ZIP05 SHA256 `21804093beea0e147c4a07a706ca7f20bae288dd4d7fa575ed76de1833c0792d`;20 frame/10 track. Bắt đầu **14/12/2026 12:11:16 GMT+7**. Lệnh fusion_checks_l2 xuất flags_holdout.csv đúng1 lần, exit0,3 cờ. Không chạy lại sau đó.
+- `python -m labkit --checkpoint holdout`: exit0. Bản CSV thô trước review được lưu local; hash `ce6487f69e9eca6cb0b5c95f2936fe99d534343726dd9d67a7030a9a00c18b9f`. Chỉ điền checked/correct sau đối chiếu, không thay cờ/value/khoảng.
+- CLI import `.venv/Scripts/python.exe ket-qua/import_cvat.py --sequences 5 --password-gui`: task52/job52,20 frame/10 track/200 keyframe khớp nhãn gốc; các task48–51 không thay. Tổng100 frame/51 track/1009 keyframe.
+- Đã xem7 bộ ảnh05 theo R24–R30; đối chiếu calibration bằng hình chiếu script trên ba ảnh cam01/11,12,19 đã ghi lượt. Xác nhận3/3,2 sự kiện; tổng11/11 cờ,9 sự kiện,30/30 lượt. Không thêm dữ liệu/ảnh vào Git.
+- `python ket-qua/phan_tich_so_lieu.py --holdout`: chỉ bổ sung số đo vào3 bảng, không chạy lại luật xuất cờ. Các số liệu01–04 giữ nguyên.
+- Đã cập nhật QC15 dòng, quyết định05, báo cáo nhóm/cá nhân, ghi chú và PDF5 slide. `python -m labkit --checkpoint submit`: exit0 sau khi điền root cause chính đúng schema QC. PDF cuối5 trang đã render/đọc lại, chữ trong biên trang, không nhúng ảnh. Kiểm đối chiếu11 cờ/9 sự kiện,30 lượt,15 QC,37 output và hai gói dữ liệu gốc đều đạt; các helper biên dịch được, git diff --check không có lỗi.

@@ -7,3 +7,6 @@ flags_03.csv,4,implied_speed,sequence_03,,4,11,12,R15 R16,swap_03_tracks4_6,LBL,
 flags_03.csv,5,implied_speed,sequence_03,,6,11,12,R15 R16,swap_03_tracks4_6,LBL,Same shared pair of views as track4; no duplicate image opening,P3,pending
 flags_04.csv,2,size_plausible,sequence_04,,5,0,19,R17 R22 R23,size_04_track5,LBL,CVAT DETAILS 9.5m and points concentrated in middle,P4,pending
 flags_04.csv,3,no_support,sequence_04,,90,4,11,R18 R19,ghost_04_track90,LBL,CVAT empty Top/Side/Front + 0 points/8 frames + offline image region,P4,pending
+flags_holdout.csv,2,calib_step,sequence_05,cam01,,12,19,R24 R27 R28,calib_05_cam01,SNS,CVAT LiDAR/context + offline parked/moving projection,P2,pending
+flags_holdout.csv,3,implied_speed,sequence_05,,3,14,15,R29 R30,swap_05_tracks3_8,LBL,CVAT instance colors and exchanged dimensions at frames14/15 + source continuity,P2,pending
+flags_holdout.csv,4,implied_speed,sequence_05,,8,14,15,R29 R30,swap_05_tracks3_8,LBL,CVAT instance colors and exchanged dimensions at frames14/15 + source continuity,P2,pending

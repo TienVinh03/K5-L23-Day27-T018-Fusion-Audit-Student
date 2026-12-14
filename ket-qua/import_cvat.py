@@ -1,10 +1,10 @@
-"""Import practice 01-04 via CVAT SDK; ask for the password once, never save it.
+"""Import selected Day27 sequences via CVAT SDK; never save the password.
 
   .venv/Scripts/python.exe ket-qua/import_cvat.py --password-gui
   .venv/Scripts/python.exe ket-qua/import_cvat.py --preflight
 
-Uses the lab's push_cvat_labels.py. Existing nonempty tasks are verified,
-never overwritten. Does not read holdout or open any camera image.
+Use --sequences 5 only after the locked holdout checker run.
+Existing nonempty tasks are verified, never overwritten. No camera is opened.
 """
 import argparse
 import csv
@@ -59,10 +59,13 @@ def main():
     parser.add_argument("--user", default="tienvinh")
     parser.add_argument("--password-gui", action="store_true", help="Local masked password dialog")
     parser.add_argument("--preflight", action="store_true", help="Check files without login or changes")
+    parser.add_argument("--sequences", nargs="+", type=int, choices=range(1,6), default=[1,2,3,4])
     args = parser.parse_args()
+    if 5 in args.sequences and not (ROOT / "local/holdout_run.json").is_file():
+        parser.error("Sequence05 requires the completed locked holdout run")
     zip_dir = Path((ROOT / "local/cvat_zip_dir.txt").read_text(encoding="utf-8").strip())
     inputs = []
-    for number in range(1, 5):
+    for number in sorted(set(args.sequences)):
         seq = ROOT / "data" / f"sequence_{number:02d}"
         archive = zip_dir / f"seq{number:02d}.zip"
         if not (seq / "labels.json").is_file() or not archive.is_file():
@@ -97,9 +100,11 @@ def main():
     del password
     output = ROOT / "ket-qua/cvat_tasks.csv"
     fields = ["seq", "task_name", "task_id", "frames", "tracks_verified", "keyframes_verified", "url"]
-    with client, output.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
-        writer.writeheader()
+    results = {}
+    if output.exists():
+        with output.open(encoding="utf-8",newline="") as handle:
+            results = {r["seq"]: r for r in csv.DictReader(handle)}
+    with client:
         for seq, archive, name in inputs:
             matches = [t for t in client.tasks.list() if t.name == name]
             if len(matches) > 1:
@@ -112,10 +117,13 @@ def main():
                 task = client.tasks.create_from_data(spec={"name": name, "labels": LABEL_SPEC},
                                                      resources=[str(archive)])
             tracks, shapes = import_or_verify(task, seq / "labels.json", name)
-            writer.writerow(dict(seq=seq.name, task_name=name, task_id=task.id, frames=task.size,
-                tracks_verified=tracks, keyframes_verified=shapes, url=f"{args.host}/tasks/{task.id}"))
-            handle.flush()
+            results[seq.name] = dict(seq=seq.name, task_name=name, task_id=task.id, frames=task.size,
+                tracks_verified=tracks, keyframes_verified=shapes, url=f"{args.host}/tasks/{task.id}")
             print(f"VERIFIED {name}: task {task.id}, {task.size} frames, {tracks} tracks, {shapes} keyframes", flush=True)
+    with output.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle,fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(results[key] for key in sorted(results))
     return 0
 
 

@@ -3,3 +3,4 @@ sequence_01,D27-T018-seq01,48,20,10,200,http://localhost:8080/tasks/48
 sequence_02,D27-T018-seq02,49,20,10,200,http://localhost:8080/tasks/49
 sequence_03,D27-T018-seq03,50,20,10,200,http://localhost:8080/tasks/50
 sequence_04,D27-T018-seq04,51,20,11,209,http://localhost:8080/tasks/51
+sequence_05,D27-T018-seq05,52,20,10,200,http://localhost:8080/tasks/52

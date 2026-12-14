@@ -24,7 +24,7 @@ from fusion_checks_l2 import DEFAULTS, load_context
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seq", required=True, choices=[f"sequence_{n:02d}" for n in range(1,5)])
+    parser.add_argument("--seq", required=True, choices=[f"sequence_{n:02d}" for n in range(1,6)])
     parser.add_argument("--frame", required=True, type=int)
     parser.add_argument("--cam", required=True, choices=["cam01", "cam03", "cam05"])
     parser.add_argument("--tracks", required=True, type=int, nargs="+")
