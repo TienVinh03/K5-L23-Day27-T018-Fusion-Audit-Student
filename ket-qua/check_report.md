@@ -74,7 +74,7 @@ Residual là khoảng cách tâm box của cuboid chiếu với detection2D gầ
 
 10 track, size_cv0, yaw jump0; median xe đỗ/chạy theo camera 1.598–3.056 px. Mẫu frame 0 trên 3 camera đã mở, cuboid ôm điểm, không thấy box trống hoặc kích thước bất thường trong mẫu. Release theo phép đo20 frame và mẫu đã xem, không khẳng định đã xem mọi ảnh hoặc biết toàn bộ lỗi. Không chỉnh ngưỡng để tạo cờ.
 
-## Phương pháp, quỹ và giới hạn
+## Phương pháp, quỹ và giới hạn tại T3 (practice)
 
 - CVAT 8080 bản2.74.1 được người dùng xác nhận coach cho dùng. CLI nhập/đọc lại task48–51, xác minh41 track/809 keyframe khớp nguồn. Không sửa nhãn gốc.
 - CVAT hiển thị LiDAR/cuboid/ảnh context, chưa thấy overlay native. Hai cờ camera và vùng ghost bổ sung bằng visualize_projection.py dùng day27_geometry.py của đề trên đúng ảnh đã ghi lượt. Ghi rõ là hình chiếu script hỗ trợ, không phải tính năng native của bản CVAT này.
@@ -82,7 +82,7 @@ Residual là khoảng cách tâm box của cuboid chiếu với detection2D gầ
 - audit_log23/30 lượt, seq 01/02/03/04 là 5/3/10/5; không track nào vượt 3. Bốn ảnh context tự hiện ngoài kế hoạch được ghi đầy đủ. Xem lại ảnh đã mở không tốn thêm.
 - evidence_map nối8 dòng cờ với lượt xem, gộp hai cờ ID. reviewer Pn chỉ người phụ trách xác nhận; member_confirmation đang pending. Các thành viên cần kiểm lại trước khi nhận kết quả.
 - Ảnh gốc và hình đối chiếu ở data/ và local/ bị Git bỏ qua. PDF chỉ dùng bảng/sơ đồ/số tổng hợp. Nhánh A, không thêm luật B/C.
-- Chưa có holdout, tag hoặc lần chạy05. Chưa hoàn thành hồ sơ nộp cuối cùng.
+- Tại mốc T3 chưa chạy holdout. Trạng thái cuối đã có tag và kết quả05; xem mục holdout bên dưới. Quỹ cuối là30/30, tổng11 cờ/9 sự kiện.
 
 ## Holdout sequence05 · chạy một lần sau tag
 

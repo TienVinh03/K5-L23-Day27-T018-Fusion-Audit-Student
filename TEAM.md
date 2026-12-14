@@ -3,10 +3,10 @@
 ## Thông tin nhóm
 
 - Tên nhóm (mã nhóm): T018 (theo tên repo hiện tại).
-- Lớp / Level: L23 (theo tên repo hiện tại; đối chiếu Level coach công bố khi đặt tên fork nộp bài).
+- Lớp / Level: L23 theo repo hiện tại; người dùng xác nhận coach chấp nhận tên repo này.
 - Nhánh thực hiện: A; không triển khai phần mở rộng B/C.
 - Repo hiện tại: https://github.com/TienVinh03/K5-L23-Day27-T018-Fusion-Audit-Student
-- Repo nộp bài: fork public, tên gồm `K5`, Level coach công bố, `DAY27`, `T018`, `FusionAudit`, nối bằng dấu gạch ngang theo [SUBMISSION.md](SUBMISSION.md); Vinh đối chiếu Level và tên repo trước khi nộp.
+- Repo nộp bài: https://github.com/TienVinh03/K5-L23-Day27-T018-Fusion-Audit-Student — fork public; người dùng xác nhận coach chấp nhận tên hiện tại. Mỗi thành viên tự nộp cùng URL này trên LMS theo [SUBMISSION.md](SUBMISSION.md).
 - Leader: **Vũ Tiến Vinh** (`@TienVinh03`).
 
 ## Thành viên
