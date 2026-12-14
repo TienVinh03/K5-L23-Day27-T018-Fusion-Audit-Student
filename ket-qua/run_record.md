@@ -30,7 +30,7 @@ Các ZIP task ở thư mục tạm `T018-d27-cvat-abqawqxa` thuộc Windows Temp
 Đọc nhãn compose của các container đang chạy, không thay đổi cấu hình:
 
 - Cổng `http://localhost:8080`: container `cvat_server`, image `cvat/server:v2.74.1`; thư mục compose trong WSL là `/home/tienvinh/cvat-day2`. Có compose gốc và `components/serverless/docker-compose.serverless.yml`.
-- Cổng `http://localhost:8081`: stack `cvat 281`, image `cvat/server:v2.81.0`; thư mục Windows `E:/AI20K/Lab8/K5-L23-Day08-2A202603269-VuTienVinhAI-Assisted-Labeling/work/cvat-2.81.0`.
+- Cổng `http://localhost:8081`: stack `cvat 281`, image `cvat/server:v2.81.0`; thư mục cài CVAT: `…/work/cvat-2.81.0` (rút gọn đường dẫn Windows).
 - Docker CLI có tại `C:/Users/vinht/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe`; lệnh `docker` chưa nằm trong PATH của phiên làm việc.
 - Người dùng xác nhận đã hỏi coach và được dùng bản CVAT hiện tại, nên không nâng cấp. Kiểm tra thực tế thấy LiDAR/cuboid và ảnh context, chưa có overlay native. Phần hình chiếu bổ sung dựng bằng geometry của đề trên đúng ảnh đã ghi lượt, nêu rõ trong check_report.md.
 - Đã chuyển sang tab Chrome của người dùng đang đăng nhập. Import thực hiện bằng CLI qua cvat-sdk2.85 trong .venv; task01 đã có nhãn được kiểm tra qua nhánh chỉ đọc. Đã kiểm sau import toàn bộ tọa độ/loại cuboid/track_id/frame/outside marker.
