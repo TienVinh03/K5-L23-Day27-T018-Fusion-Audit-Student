@@ -1,0 +1,24 @@
+view_id,seq,frame,track_id,cam,task_owner,rule,reason,status
+R01,sequence_01,7,2,cam03,P1,calib_step,So xe do track2 va xe chay track7 truoc buoc lech frame8,viewed
+R02,sequence_01,8,2,cam03,P1,calib_step,So cung hai nhom tai frame dau bi gan co,viewed
+R03,sequence_01,19,2,cam03,P1,calib_step,Kiem lech con giu den cuoi khoang co,viewed
+R04,sequence_01,9,3,cam01,P1,size_drift,Moc kich thuoc track3 truoc frame10,viewed
+R05,sequence_01,10,3,cam01,P1,size_drift,So box tang chieu dai 25 phan tram voi diem va anh,viewed
+R06,sequence_02,0,7,cam01,P2,clean_sample,Lay mau sequence khong co co tren cam01,viewed
+R07,sequence_02,0,7,cam03,P2,clean_sample,Lay mau sequence khong co co tren cam03,viewed
+R08,sequence_02,0,7,cam05,P2,clean_sample,Lay mau sequence khong co co tren cam05,viewed
+R09,sequence_03,0,7,cam05,P3,moving_only,So xe chay track7 voi xe do cung anh,viewed
+R10,sequence_03,9,7,cam05,P3,moving_only,Kiem frame cuoi khoang co dong bo,viewed
+R11,sequence_03,10,7,cam05,P3,moving_only,Kiem bien sau khoang co va han che ghep nearest neighbour,viewed
+R12,sequence_03,5,2,cam03,P3,yaw_flip,Moc huong xe track2 truoc yaw flip,viewed
+R13,sequence_03,6,2,cam03,P3,yaw_flip,Kiem dau xe va huong nhan khi yaw nhay 180 do,viewed
+R14,sequence_03,10,2,cam03,P3,yaw_flip,Kiem huong nhan sau khoang frame6 den9,viewed
+R15,sequence_03,11,4,cam01,P3,implied_speed,Theo doi dong thoi ID4 va ID6 truoc buoc nhay,viewed
+R16,sequence_03,12,6,cam01,P3,implied_speed,Theo doi dong thoi ID4 va ID6 sau buoc nhay,viewed
+R17,sequence_04,0,5,cam01,P4,size_plausible,So box dai9.5m voi xe va diem LiDAR,viewed
+R18,sequence_04,4,90,cam01,P4,no_support,Kiem frame dau track90 va doi chieu diem trong box,viewed
+R19,sequence_04,11,90,cam01,P4,no_support,Kiem frame cuoi track90 phan biet ghost voi che khuat,viewed
+R20,sequence_03,0,1,cam01,P3,extra_context_view,Bo sung: camera tu dong hien khi mo job,viewed
+R21,sequence_03,0,3,cam03,P3,extra_context_view,Bo sung: camera tu dong hien khi mo job,viewed
+R22,sequence_04,0,5,cam03,P4,extra_context_view,Bo sung: camera tu dong hien khi mo job,viewed
+R23,sequence_04,0,5,cam05,P4,extra_context_view,Bo sung: camera tu dong hien khi mo job,viewed

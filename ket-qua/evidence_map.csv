@@ -1,0 +1,9 @@
+flag_file,csv_line,rule,seq,cam,track_id,frame_from,frame_to,audit_views,event,root_cause,method,reviewer,member_confirmation
+flags_01.csv,2,calib_step,sequence_01,cam03,,8,19,R01 R02 R03,calib_01_cam03,SNS,CVAT LiDAR/context + offline lab projection,P1,pending
+flags_01.csv,3,size_drift,sequence_01,,3,10,19,R04 R05,drift_01_track3,LBL,CVAT DETAILS and Top/Side + source size series,P1,pending
+flags_03.csv,2,moving_only,sequence_03,cam05,,0,9,R09 R10 R11,sync_03_cam05,SNS,CVAT LiDAR/context + offline parked/moving projection,P3,pending
+flags_03.csv,3,yaw_flip,sequence_03,,2,6,9,R12 R13 R14,yaw_03_track2,LBL,CVAT track2 geometry + source yaw jump and return,P3,pending
+flags_03.csv,4,implied_speed,sequence_03,,4,11,12,R15 R16,swap_03_tracks4_6,LBL,CVAT instance colors and DETAILS at both frames,P3,pending
+flags_03.csv,5,implied_speed,sequence_03,,6,11,12,R15 R16,swap_03_tracks4_6,LBL,Same shared pair of views as track4; no duplicate image opening,P3,pending
+flags_04.csv,2,size_plausible,sequence_04,,5,0,19,R17 R22 R23,size_04_track5,LBL,CVAT DETAILS 9.5m and points concentrated in middle,P4,pending
+flags_04.csv,3,no_support,sequence_04,,90,4,11,R18 R19,ghost_04_track90,LBL,CVAT empty Top/Side/Front + 0 points/8 frames + offline image region,P4,pending
