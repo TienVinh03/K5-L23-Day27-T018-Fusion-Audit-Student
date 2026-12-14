@@ -11,15 +11,15 @@
 
 ## Thành viên
 
-Thông tin thành viên lấy từ danh sách nhóm. Email chưa được cung cấp, từng người bổ sung trước khi nộp. Dùng bí danh `P1` … `P5` khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
+Thông tin thành viên lấy từ danh sách nhóm. Email Khởi/Mạnh theo báo cáo đã push; email Dũng/Nam theo tác giả commit; email Vinh theo cấu hình Git của leader. Thành viên đối chiếu trước khi nộp. Dùng bí danh `P1` … `P5` khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
 
 | STT | Họ tên | MSSV | Email | GitHub | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------ | ------- | ------- |
-| 1 | Lê Văn Khởi | 2A202603290 | Chưa cung cấp | [@khoivancw](https://github.com/khoivancw) | P1 | Trưởng guideline: phân tích phân bố, đề xuất và chốt ngưỡng cùng leader |
-| 2 | Hoàng Quốc Mạnh | 2A202603219 | Chưa cung cấp | [@quocmanh0502](https://github.com/quocmanh0502) | P2 | Người chạy lệnh: môi trường, bảng health, cờ, checkpoint và holdout |
-| 3 | Nguyễn Mạnh Dũng | 2A202603197 | Chưa cung cấp | [@nmanhdungg](https://github.com/nmanhdungg) | P3 | Trưởng nhật ký: người duy nhất ghi audit log, quản lý quỹ lượt xem |
-| 4 | Vũ Hoàng Nam | 2A202603268 | Chưa cung cấp | [@hoangnam312](https://github.com/hoangnam312) | P4 | Trưởng QC: nguyên nhân gốc, QC 6 và dự thảo quyết định |
-| 5 | Vũ Tiến Vinh | 2A202603269 | Chưa cung cấp | [@TienVinh03](https://github.com/TienVinh03) | P5 | Leader, điều phối: giữ mốc giờ, tích hợp bài, báo cáo nhóm và 5 slide |
+| 1 | Lê Văn Khởi | 2A202603290 | lkhoi4246@gmail.com | [@khoivancw](https://github.com/khoivancw) | P1 | Trưởng guideline: phân tích phân bố, đề xuất và chốt ngưỡng cùng leader |
+| 2 | Hoàng Quốc Mạnh | 2A202603219 | hoangquocmanh2004@gmail.com | [@quocmanh0502](https://github.com/quocmanh0502) | P2 | Người chạy lệnh: môi trường, bảng health, cờ, checkpoint và holdout |
+| 3 | Nguyễn Mạnh Dũng | 2A202603197 | dung28092k3@gmail.com | [@nmanhdungg](https://github.com/nmanhdungg) | P3 | Trưởng nhật ký: người duy nhất ghi audit log, quản lý quỹ lượt xem |
+| 4 | Vũ Hoàng Nam | 2A202603268 | hoangnam312.dev@gmail.com | [@hoangnam312](https://github.com/hoangnam312) | P4 | Trưởng QC: nguyên nhân gốc, QC 6 và dự thảo quyết định |
+| 5 | Vũ Tiến Vinh | 2A202603269 | vinhtbtb01@gmail.com | [@TienVinh03](https://github.com/TienVinh03) | P5 | Leader, điều phối: giữ mốc giờ, tích hợp bài, báo cáo nhóm và 5 slide |
 
 ## Phân công và sản phẩm bàn giao
 
@@ -62,7 +62,7 @@ Mỗi sequence chỉ có một máy CVAT phụ trách; ai cần xem sequence nà
 - Tối đa 30 lượt cả nhóm, 10 lượt/sequence, 3 lượt/track. Kế hoạch ban đầu: tối đa 6 lượt cho mỗi sequence 01–04 (24 lượt), giữ 6 lượt cho 05; Dũng điều chỉnh theo cờ thực tế trong các trần này.
 - Lượt làm quen T1 tại frame 0, sequence 01 không tính quỹ theo `ngay-27/lab-27.md`. Sau T1, mở bộ seq/frame/camera mới phải được theo dõi; xem lại ảnh đã mở không tính thêm.
 - Chưa xác nhận thì không đánh dấu cờ đã kiểm. Chưa kiểm xong tại mốc cuối: `sync_signature=chua_kiem`, quyết định Hold và nêu điều kiện kiểm thêm.
-- Hồ sơ chỉ chứa số liệu, bảng, biểu đồ/sơ đồ; giữ dữ liệu và zip task ngoài Git theo RULES.md. Việc dùng AI cho số liệu/mã nguồn tuân theo cho phép của coach và phải được nhóm kiểm lại.
+- Hồ sơ chỉ chứa số liệu, bảng, biểu đồ/sơ đồ; giữ dữ liệu và zip task ngoài Git theo RULES.md. Số liệu và mã nguồn cần được nhóm kiểm lại.
 
 ### Phân chia 5 slide
 
@@ -84,9 +84,9 @@ Nếu nhóm chọn làm điểm cộng CVAT: mỗi người đề xuất một v
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: chưa quan sát; nhóm điền khi làm T1.
-- Xe chạy track: chưa quan sát; nhóm điền khi làm T1.
-- Nhân chứng đang bất đồng (nếu có): chưa quan sát; đối chiếu điểm LiDAR, ảnh camera và cuboid, không suy đoán trước.
+- Xe đỗ track: track 3 (nhóm tốc độ tương đối thấp), median0.58 m/s; ghi nhận phần Khởi (P1) tại frame 0, DETAILS L/W/H=4.35/1.92/1.54 m và cuboid ôm cụm điểm.
+- Xe chạy track: track 7, median13.05 m/s theo script; điểm/cuboid và ảnh3 camera đã xem tại frame 0. Phần Khởi (P1), thành viên chưa ký xác nhận.
+- Đối chiếu T1: LiDAR và cuboid phù hợp ở frame 0; CVAT hiện ảnh context của 3 camera nhưng chưa có đường chiếu cuboid native, nên T1 chưa tự chứng minh cả ba nhân chứng đồng thuận. Phần xác nhận camera sau đó dùng hình chiếu từ geometry của đề trên ảnh đã ghi lượt, nêu rõ phương pháp trong check_report.md. T1 không tính quỹ theo sổ lab.
 
 ## Cá nhân
 
