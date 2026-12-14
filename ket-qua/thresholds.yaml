@@ -1,0 +1,14 @@
+# T018 — P1 Lê Văn Khởi. Đề xuất từ practice 01–04; CHƯA khóa tag lock-d27.
+# Số liệu: track_health_01..04.csv, frame_residuals.csv, track_diagnostics.csv.
+calib_deg: 0.5          # tiêu chí lô cố định; fx=1000 => 8.727 px, không đổi
+calib_min_frames: 3    # lý do: seq01/cam03 vượt 8.727 px liên tục 12 frame (8–19); yêu cầu 3 frame tránh kết luận từ một điểm đơn lẻ
+moving_px: 6.0         # lý do: ngoài seq03/cam05 chênh xe chạy–đỗ luôn dưới 6 px; seq03/cam05 có 10 frame liên tiếp (0–9) vượt 6 px
+moving_speed_ms: 1.0   # lý do: 25 track nhóm đứng yên có median speed 0–0.75 m/s; 16 track chạy có median speed 6.77–13.36 m/s
+size_cv: 0.05          # lý do: 40/41 track có size_cv <=0.0210; seq01/track3 =0.1111; luật dùng độ đổi kích thước >2*size_cv so với 3 frame đầu
+yaw_jump_deg: 120      # lý do: 40/41 track có max yaw jump 0 độ; seq03/track2 =180 độ; 120 nằm giữa hai nhóm
+v_max_car_ms: 50       # lý do: max tốc độ từng bước của 39/41 track <=14.067 m/s; seq03/track4 và track6 đạt 84.458 và 84.444 m/s
+no_support_frames: 3  # lý do: 40/41 track không có frame dưới 10 điểm; seq04/track90 có 8 frame liên tiếp không có điểm, chọn 3 để cần bằng chứng kéo dài
+min_points: 10         # 40 track có ít nhất hàng trăm điểm; track90 có 0 điểm
+match_gate_px: 120     # giữ mặc định; nearest-neighbour có thể ghép nhầm khi vật gần nhau
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
