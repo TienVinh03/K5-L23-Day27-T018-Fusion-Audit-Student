@@ -1,0 +1,32 @@
+# Báo cáo cá nhân - Vũ Hoàng Nam - 2A202603268
+
+## 1. Thông tin thành viên
+
+- Họ tên: Vũ Hoàng Nam
+- MSSV: 2A202603268
+- Email: Chưa cung cấp, thành viên bổ sung trước nộp.
+- Bí danh/vai trò: P4, Trưởng QC.
+- Trạng thái: bản bàn giao theo TEAM.md. Thành viên cần đọc, kiểm lại và xác nhận nội dung trước commit.
+
+## 2. Phần việc và căn cứ
+
+- Ngưỡng dùng trong phần bàn giao: moving_px=6; gap ngoài03/cam05≤4.482 px, cam05 có 10 frame liên tiếp vượt 6.
+- Cờ dùng làm ví dụ để thành viên kiểm lại: no_support, sequence 04/track 90/frame 4–11/cam01, đúng: box trống tại 4 và 11,0 điểm/8 frame, tâm hình chiếu là nền đường, LBL.
+- Điều chỉnh có căn cứ trong bản phân tích: Không gọi ghost chỉ từ 0 điểm. Sau khi đối chiếu Top/Side/Front và vùng ảnh, xác nhận; đoạn sync sau9 vẫn Hold dù cờ dừng.
+- Dấu hiệu phân biệt calibration/sync: calibration làm cả xe đỗ/chạy cùng lệch, như01/cam03 từ 8 có 18.707/20.528 px; sync giữ xe đỗ gần khớp, xe chạy lệch hơn, như03/cam05 có 2.078/9.586 px. So cùng camera/cửa sổ và nêu số mẫu, không chỉ nhìn một box.
+
+## 3. Bằng chứng và việc còn lại
+
+- Tệp nhận bàn giao: qc6.csv; decision.md.
+- Nhật ký/map bằng chứng: R17–R19 và R22/R23; xem ket-qua/evidence_map.csv để nối dòng cờ.
+- reviewer Pn chỉ người phụ trách kiểm tra và xác nhận theo phân công. Hai cờ camera dùng CVAT context kết hợp hình chiếu geometry của đề, không có overlay native trên CVAT 2.74.1.
+- Chưa chạy05, chưa tạo/push lock-d27, chưa trình bày T6 hay nộp LMS. Giữ phần holdout chờ khóa tag; không nhận đây là bài đã nộp hoàn tất.
+
+## 4. Exit ticket (bản trả lời để thành viên kiểm lại)
+
+1. **Xe đỗ khớp ảnh nhưng xe chạy lệch10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
+   - Nghi lệch đồng bộ thời gian ảnh–LiDAR vì sai lệch phụ thuộc chuyển động. SNS hoặc PRC. Kiểm cùng camera/cửa sổ trên nhiều xe và timestamp; một dấu hiệu đơn lẻ chưa loại mọi lỗi ghép detection.
+2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
+   - Giữ05 làm kiểm tra ngoài tập dùng chọn ngưỡng, tránh sửa tham số theo kết quả kiểm tra. Tag công bố đúng commit cho phép coach kiểm lại bộ luật/ngưỡng đã có trước lần chạy. Chạy05 đúng 1 lần, không dựng lại bằng chứng khóa sau khi đã xem kết quả.
+3. **implied_speed báo80 m/s ở xe con: hai nguyên nhân và một lượt mở ảnh để phân biệt.**
+   - Có thể ID chuyển sang xe khác hoặc timestamp/đơn vị thời gian sai làm dt quá nhỏ. Mở frame bị báo để đối chiếu ID với frame trước đã có, xem box bám cùng xe/cụm điểm hay nhảy sang vật khác; đọc timestamp không tốn lượt ảnh. Nếu chưa có frame trước, một ảnh đơn lẻ không đủ kết luận continuity. Hai cờ track 4/6 của 03 đã được xác nhận cùng một ID swap bằng cặp frame 11/12.

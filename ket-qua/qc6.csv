@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,Sua track3 frame10-19: kich thuoc on dinh va om diem; chay lai 01 voi nguong giu nguyen.
+sequence_01,cam03,8,khong,2,0,SNS,Rework,"Sua track3 frame10-19: kich thuoc on dinh va om diem; chay lai 01 voi nguong giu nguyen. Calibrate lai cam03 frame8-19; residual tuong duong<=0.5deg tren ca xe do/chay, khong sua box de bu lech camera."
+sequence_01,cam05,,khong,1,0,LBL,Rework,Sua track3 frame10-19: kich thuoc on dinh va om diem; chay lai 01 voi nguong giu nguyen.
+sequence_02,cam01,,khong,0,0,,Release,"So do 20 frame khong co co; mau CVAT frame0 tren camera nay khong thay loi 3D. Release theo pham vi lay mau, khong phai bao dam recall."
+sequence_02,cam03,,khong,0,0,,Release,"So do 20 frame khong co co; mau CVAT frame0 tren camera nay khong thay loi 3D. Release theo pham vi lay mau, khong phai bao dam recall."
+sequence_02,cam05,,khong,0,0,,Release,"So do 20 frame khong co co; mau CVAT frame0 tren camera nay khong thay loi 3D. Release theo pham vi lay mau, khong phai bao dam recall."
+sequence_03,cam01,,khong,3,0,LBL,Rework,Sua yaw track2 frame6-9 va ID4/6 tai buoc11-12; soat tinh lien tuc den cuoi sequence.
+sequence_03,cam03,,khong,3,0,LBL,Rework,Sua yaw track2 frame6-9 va ID4/6 tai buoc11-12; soat tinh lien tuc den cuoi sequence.
+sequence_03,cam05,,co,4,0,SNS,Rework,Sua yaw track2 frame6-9 va ID4/6 tai buoc11-12; soat tinh lien tuc den cuoi sequence. Sua dong bo cam05: da xac nhan0-9; Hold10-19 den khi kiem lai timestamp va chieu xe do/chay.
+sequence_04,cam01,,khong,2,0,LBL,Rework,"Do lai track5 frame0-19 theo than xe/diem; loai hoac sua track90 frame4-11 sau kiem tra nguon, khong tu dong xoa chi vi it diem; chay lai cac luat."
+sequence_04,cam03,,khong,2,0,LBL,Rework,"Do lai track5 frame0-19 theo than xe/diem; loai hoac sua track90 frame4-11 sau kiem tra nguon, khong tu dong xoa chi vi it diem; chay lai cac luat."
+sequence_04,cam05,,khong,2,0,LBL,Rework,"Do lai track5 frame0-19 theo than xe/diem; loai hoac sua track90 frame4-11 sau kiem tra nguon, khong tu dong xoa chi vi it diem; chay lai cac luat."
+sequence_05,cam01,,chua_kiem,0,0,chua_kiem,Hold,"Vinh commit/push lock-d27 chua nguong01-04, da nhan ZIP holdout, Manh chay dung1 lan voi nguong tag; xac nhan trong7 luot con lai va cap nhat QC."
+sequence_05,cam03,,chua_kiem,0,0,chua_kiem,Hold,"Vinh commit/push lock-d27 chua nguong01-04, da nhan ZIP holdout, Manh chay dung1 lan voi nguong tag; xac nhan trong7 luot con lai va cap nhat QC."
+sequence_05,cam05,,chua_kiem,0,0,chua_kiem,Hold,"Vinh commit/push lock-d27 chua nguong01-04, da nhan ZIP holdout, Manh chay dung1 lan voi nguong tag; xac nhan trong7 luot con lai va cap nhat QC."
