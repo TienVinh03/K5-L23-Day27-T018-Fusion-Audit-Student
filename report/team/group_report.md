@@ -1,53 +1,63 @@
-# Báo cáo nhóm · Day27 · T018
+# Báo cáo nhóm · Day 27 · T018
 
-## 1. Thông tin nhóm
+## 1. Thông tin và trạng thái nhóm
 
-- Nhóm T018, lớp L23 theo repo. Nhánh A. Danh sách5 thành viên/MSSV và phân công trong TEAM.md.
-- Bản bàn giao practice 01–04 dùng dữ liệu coach cấp. Thành viên nhận đúng tệp theo report/ban-giao.md, kiểm lại và tự commit. Thành viên còn chờ xác nhận nội dung.
-- Coach được người dùng xác nhận cho dùng CVAT hiện có 2.74.1. Khả năng hiển thị thực tế và cách đối chiếu bổ sung được ghi trong check_report.md.
+- Nhóm T018, lớp L23 theo repo, thực hiện nhánh A. Thông tin 5 thành viên, MSSV và vai trò nằm trong TEAM.md.
+- Các thành viên đã kiểm tra và thống nhất nội dung báo cáo theo phần việc phụ trách. Hồ sơ kỹ thuật, báo cáo cá nhân và báo cáo nhóm đã hoàn tất; kết quả được tích hợp trên main của fork public.
+- Coach chấp nhận tên repo hiện tại và bản CVAT 2.74.1 theo xác nhận của người dùng. Giới hạn hiển thị và phương pháp đối chiếu bổ sung được nêu trong check_report.md.
 
 ## 2. Ngưỡng và kết quả practice
 
-- 4 sequence,80 frame,41 track. Ngưỡng giữ giá trị mặc định và bổ sung căn cứ41 track, calib_deg0.5 không đổi. Ngưỡng đã khóa tại tag lock-d27/ad65840 trước holdout; hash ở ket-qua/lock_record.md.
-- Có 8 cờ:01=2,02=0,03=4,04=2. xác nhận8/8,0 sai trong mẫu. Hai cờ tốc độ thuộc cùng một ID swap, nên có 7 sự kiện riêng. Precision theo luật là 1/1, riêng implied_speed2/2; không suy recall hay độ chính xác toàn lô.
-- Tại mốc practice T3: dùng23/30, còn7. Từng sequence5/3/10/5, không track nào quá3. Nhật ký và nguồn nhận xét theo chủ task có trong audit_log.csv, review_plan.csv, evidence_map.csv và budget_report.md.
-- T1: đã quan sát sequence 01/frame 0, cuboid ôm các cụm điểm; ảnh3 camera chỉ là context. Hình chiếu script hỗ trợ phân biệt calibration và đồng bộ, không trình bày thành overlay native của CVAT.
-- Cam03/01: pooled xe đỗ/chạy1.371/2.889 px trước8 và 18.707/20.528 px từ 8–19, xác nhận calibration SNS.
-- Cam05/03: pooled xe đỗ/chạy2.078/9.586 px, frame 0 cặp track 1/7=3.86/18.36 px, xác nhận đồng bộ SNS ở khoảng cờ 0–9. Đoạn10–19 còn cần kiểm riêng.
-- Chi tiết7 họ cờ phát ra, phương pháp/giới hạn và số px: ket-qua/check_report.md. Chưa tìm cờ sai, slide2 ghi đúng tình trạng này.
+- Phân tích 4 sequence, 80 frame và 41 track. Giữ các ngưỡng mặc định, bổ sung căn cứ bằng số; `calib_deg=0.5` không đổi. Sequence 05 không được dùng để chọn ngưỡng.
+- Practice xuất 8 cờ: sequence 01/02/03/04 lần lượt 2/0/4/2. Xác nhận 8/8, 0 sai trong mẫu; hai cờ tốc độ của track 4/6 là một ID swap, nên có 7 sự kiện riêng.
+- Precision practice theo luật: `implied_speed` 2/2; `calib_step`, `moving_only`, `size_plausible`, `size_drift`, `yaw_flip`, `no_support` mỗi luật 1/1. Không suy recall hoặc độ chính xác toàn lô từ tập cờ đã xem.
+- Tại T3 dùng 23 lượt ảnh, phân bố 5/3/10/5 theo sequence; dành 7 lượt cho holdout. Mỗi lượt có lý do và phát hiện, không track nào vượt 3 lượt trong cùng sequence.
+- T1 tại sequence 01/frame 0: cuboid khớp cụm điểm LiDAR; ảnh 3 camera là context. Các cờ camera được đối chiếu bằng hình chiếu script từ geometry của đề, không trình bày thành overlay native của CVAT.
+- Calibration cam03/01: residual pooled xe đỗ/chạy trước frame 8 là 1.371/2.889 px, từ frame 8–19 là 18.707/20.528 px. Cả hai nhóm cùng lệch, xác nhận `SNS`.
+- Đồng bộ cam05/03: xe đỗ/chạy pooled 2.078/9.586 px; tại frame 0 track 1/7 là 3.86/18.36 px. Xác nhận `SNS` ở khoảng cờ 0–9; giữ Hold đoạn 10–19 đến khi đủ bằng chứng sau xử lý.
+- Sequence 02 không có cờ; số đo 20 frame và mẫu 3 ảnh tại frame 0 hỗ trợ Release có giới hạn lấy mẫu. Không siết ngưỡng chỉ để tạo cờ.
 
-## 3. Sequence kiểm tra05
+## 3. Kết quả holdout sequence 05
 
-Tag `lock-d27` tại `ad65840e858a46e1fb1b437926166ca42f848838` đã push trước đọc/chạy05. Lần chạy duy nhất bắt đầu 14/12/2026 12:11:16 GMT+7, exit0, giữ ngưỡng SHA256 `303aa7fd0bf0048b42afa59852554414981fd43b714005e80024cad07804df23`.
+Tag `lock-d27` trỏ tới `ad65840e858a46e1fb1b437926166ca42f848838` đã được push trước khi đọc/chạy holdout. Lần chạy duy nhất bắt đầu **14/12/2026 12:11:16 GMT+7**, exit 0, dùng ngưỡng SHA256 `303aa7fd0bf0048b42afa59852554414981fd43b714005e80024cad07804df23`. Không chạy lại bộ cờ hoặc sửa ngưỡng theo kết quả 05.
 
-- 3 cờ,3/3 xác nhận,0 sai trong mẫu;2 sự kiện riêng: calibration cam01/12–19 (SNS) và ID swap3/8 tại14–15 (LBL, hai cờ tốc độ95/91m/s làm tròn).
-- Cam01 xe đỗ/chạy trước12:2.311/2.082px, sau12:13.399/12.407px. Cả hai hình chiếu dời trái, cuboid vẫn ôm điểm. R24/R27/R28.
-- ID3/8 đổi màu Instance giữa hai cụm điểm và đổi bộ kích thước, R29/R30; tốc độ bước94.592/90.895m/s, không dùng median để bỏ sót bước nhảy.
-- Đã dùng7 lượt05, tổng30/30, còn0; max3/(seq,track). Tổng5 sequence/100 frame/51 track,11 cờ/9 sự kiện. Precision tập cờ11/11; không suy recall.
-- CVAT task52/job52 có20 frame/10 track/200 keyframe đã kiểm. Phương pháp camera là CVAT context kết hợp geometry của đề; không trình bày thành overlay native.
+| Cờ | Phạm vi | Bằng chứng | Kết luận |
+| --- | --- | --- | --- |
+| calib_step | cam01, frame 12–19; 0.75° tương đương residual | R24/R27/R28; xe đỗ/chạy cùng lệch, cuboid vẫn ôm điểm | SNS |
+| implied_speed | track 3, bước 14–15; 94.592 m/s | R29/R30; ID đổi cụm điểm và bộ kích thước | LBL, cùng ID swap với track 8 |
+| implied_speed | track 8, bước 14–15; 90.895 m/s | Cùng R29/R30, không mở thêm ảnh | LBL, cùng ID swap với track 3 |
 
-## 4. Quyết định và điều kiện
+- Holdout xác nhận 3/3 cờ, 0 sai trong mẫu, tương ứng 2 sự kiện riêng. Giá trị tốc độ trong CSV làm tròn lần lượt 95/91 m/s.
+- Cam01 trước frame 12: xe đỗ/chạy 2.311/2.082 px; từ frame 12–19: 13.399/12.407 px. Hình chiếu cả hai dời trái; đây là chữ ký calibration, không phải moving_only.
+- Dùng 7 lượt holdout, chốt tổng **30/30 lượt**, theo sequence **5/3/10/5/7**; tối đa 3 lượt/(sequence,track). Sau R30 không mở thêm bộ ảnh mới.
+- Tổng 5 sequence, 100 frame, 51 track; CVAT có 5 task, 1009 keyframe đã xác minh khớp nhãn nguồn. Không sửa dữ liệu gốc.
+- Toàn bài **11/11 cờ đã xem, 9 sự kiện riêng**. Chưa tìm thấy cờ sai, slide 2 ghi rõ kết quả này. Không báo recall khi chưa có mẫu số lỗi độc lập.
 
-- Seq 01: Rework track 3 frame 10–19 (LBL), cam03 frame 8–19 (SNS).
-- Seq 02: Release3 camera theo phép đo20 frame và mẫu 3 ảnh/frame 0, cùng giới hạn lấy mẫu/ghép detection.
-- Seq 03: Rework yaw track 2 frame 6–9 và ID4/6 tại 11–12 (LBL), cam05 frame 0–9 (SNS). Hold cam05 frame 10–19 đến khi kiểm timestamp và chạy lại sau sửa.
-- Seq 04: Rework kích thước track 5 frame 0–19 và ghost track 90 frame 4–11 (LBL).
-- Seq05: Rework calibration cam01/12–19 (SNS) và ID3/8 tại14–15, soát tiếp15–19 (LBL). Cả3 dòng QC Rework do nhãn3D dùng chung; cam03/cam05 không có chữ ký calib/sync theo số đo và mẫu frame11.
+## 4. QC, quyết định và điều kiện
 
-qc6.csv có 15 dòng. Cờ 3D dùng chung lặp trong các camera nhận cùng bộ nhãn, không cộng số cờ qua camera để suy tổng lỗi. Mọi Hold/Rework có điều kiện trong ket-qua/decision.md; không sửa cuboid đúng để bù calibration/sync.
-
-## 5. Đóng góp và hồ sơ
-
-| Người nhận | Phần bàn giao |
+| Sequence | Quyết định theo phạm vi |
 | --- | --- |
-| Khởi P1 | thresholds, check_report, bảng residual và căn cứ ngưỡng |
-| Mạnh P2 | 4 health,4 flags, chẩn đoán track, CLI import và kiểm5 task/51 track/1009 keyframe; holdout3 cờ/2 sự kiện đã chạy một lần |
-| Dũng P3 | audit và kế hoạch cuối30 lượt, quỹ còn0, map11 cờ–9 sự kiện |
-| Nam P4 | QC15 dòng,9 sự kiện lỗi và quyết định theo đơn vị nhỏ nhất, điều kiện mở lại |
-| Vinh P5 | TEAM/T1, báo cáo này,5 slide PDF, hướng dẫn nhận file và khóa tag |
+| 01 | Rework track 3/frame 10–19 (LBL) và cam03/frame 8–19 (SNS). |
+| 02 | Release 3 camera theo phép đo 20 frame và mẫu đã xem, kèm giới hạn lấy mẫu/ghép detection. |
+| 03 | Rework yaw track 2/frame 6–9 và ID4/6 tại 11–12 (LBL); Rework cam05/0–9 (SNS), Hold cam05/10–19. |
+| 04 | Rework kích thước track 5/frame 0–19 và ghost track 90/frame 4–11 (LBL). |
+| 05 | Rework calibration cam01/12–19 (SNS), sửa ID3/8 tại 14–15 và soát tiếp 15–19 (LBL). |
 
-5 báo cáo cá nhân có đủ câu trả lời Exit ticket ở report/team/<MSSV>_<HoTen>.md. Đây là bản bàn giao, email có trong TEAM.md (một số lấy theo tác giả commit), từng người đối chiếu/xác nhận nội dung trước nộp. Chưa ghi nhận trình bày T6 hoặc nộp LMS. Không triển khai phần cộng điểm CVAT/B/C.
+`qc6.csv` có 15 dòng camera × sequence. Các camera nhận chung nhãn 3D vẫn Rework khi nhãn có ID swap, dù riêng camera không có chữ ký calib/sync bất thường theo số đo và mẫu. Không cộng cờ 3D lặp qua camera để suy tổng lỗi. Mỗi Hold/Rework có điều kiện mở lại trong decision.md; không sửa cuboid đúng để bù sai lệch calibration hoặc đồng bộ.
 
-Bản PDF hiện là bản tổng hợp practice+holdout; việc trình bày và nộp LMS do thành viên thực hiện. Đã có kết quả05 thật và tag công bố. Các commit cuối được tích hợp trên main; chưa ghi nhận trình bày T6 hoặc nộp LMS.
+## 5. Công việc của từng thành viên
 
-Bảng quỹ23/30 ở mục practice là trạng thái T3. Quỹ cuối sau05 là30/30, không mở thêm ảnh. Báo cáo01–04 và lịch sử commit thành viên được giữ; P5 tích hợp kết quả cuối theo ủy quyền.
+| Thành viên | Công việc hoàn thành |
+| --- | --- |
+| Khởi — P1 | Phân tích phân bố 41 track practice, lập căn cứ ngưỡng, chủ biên check_report và bảng residual theo camera/frame. |
+| Mạnh — P2 | Hoàn thiện 4 health, 4 flags practice và flags_holdout; phụ trách CLI import, xác minh 5 task/51 track/1009 keyframe, checkpoint và lần chạy holdout bằng ngưỡng khóa. |
+| Dũng — P3 | Chốt audit/review_plan 30 lượt, quản lý ngân sách đúng trần và nối 11 cờ với 9 sự kiện trong evidence_map. |
+| Nam — P4 | Hoàn thiện QC 15 dòng, mã nguyên nhân và quyết định ở đơn vị nhỏ nhất, nêu điều kiện cho mọi Hold/Rework. |
+| Vinh — P5 | Tích hợp các commit thành viên, công bố tag khóa, tổng hợp báo cáo nhóm/cá nhân, PDF 5 slide và xác minh bản cuối trên main. |
+
+## 6. Hồ sơ và kiểm tra cuối
+
+- Có đủ 5 báo cáo cá nhân đúng MSSV/họ tên, thông tin email và 3 câu Exit ticket; các thành viên đã xác nhận nội dung của mình.
+- Các checkpoint `team`, `thresholds`, `flags`, `holdout`, `submit` đều exit 0. Labkit kiểm cấu trúc; kết luận nội dung dựa trên số liệu và bằng chứng đã ghi.
+- PDF 5 trang đã được render và xem lại, chỉ chứa bảng/số liệu; ảnh, PCD, ZIP dữ liệu và hình đối chiếu không được đưa vào Git. Fork truy cập được không cần đăng nhập; tag khóa giữ nguyên tại commit practice.
+- Nhánh A; không triển khai phần cộng điểm CVAT/B/C. Phần trình bày T6 và nộp LMS thực hiện theo lịch lớp; chưa ghi nhận hoàn tất hai bước này trong hồ sơ.
